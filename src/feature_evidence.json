@@ -1,0 +1,85 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-new-on-page-section-with-stable-anchor-id-stylist-that-lets-any-visitor-upload-a-person-photo-jpg-png-preview-it-replace-remove-it-and-request-fashion-recommendations-outfit-colors-casual-wear-formal-wear-accessories-grooming-tips",
+      "featureTitle": "Add a new on-page section with stable anchor id \"stylist\" that lets any visitor upload a person photo (JPG/PNG), preview it, replace/remove it, and request fashion recommendations (outfit colors, casual wear, formal wear, accessories, grooming tips).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/sections/AiStylistSection.tsx",
+        "frontend/src/lib/aiStylist.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-no-image-is-provided-or-the-selected-image-is-deemed-too-small-unclear-by-basic-client-side-checks-show-the-following-english-fallback-prompt-verbatim-in-the-ai-stylist-section-i-didn-t-receive-any-photo-to-analyze-please-upload-a-clear-image-of-the-person-so-i-can-suggest-the-best-outfit-colors-clothing-styles-accessories-and-grooming-tips-if-the-previous-upload-didn-t-go-through-try-sending-it-again",
+      "featureTitle": "When no image is provided (or the selected image is deemed too small/unclear by basic client-side checks), show the following English fallback prompt verbatim in the AI stylist section: \"I didn’t receive any photo to analyze. Please upload a clear image of the person so I can suggest the best outfit colors, clothing styles, accessories, and grooming tips.\n\nIf the previous upload didn’t go through, try sending it again.\"",
+      "files": [
+        "frontend/src/components/sections/AiStylistSection.tsx",
+        "frontend/src/lib/aiStylist.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-existing-navbar-to-include-a-new-navigation-item-labeled-ai-stylist-that-smooth-scrolls-to-the-stylist-section-and-works-in-both-desktop-and-mobile-menus",
+      "featureTitle": "Update the existing navbar to include a new navigation item labeled \"AI Stylist\" that smooth-scrolls to the \"stylist\" section and works in both desktop and mobile menus.",
+      "files": [
+        "frontend/src/components/navigation/Navbar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-ai-stylist-feature-is-available-to-any-visitor-no-login-required-and-does-not-require-backend-persistence",
+      "featureTitle": "Ensure the AI stylist feature is available to any visitor (no login required) and does not require backend persistence.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/sections/AiStylistSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

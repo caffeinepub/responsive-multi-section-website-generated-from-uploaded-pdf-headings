@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component that loads and parses the PDF, renders the navbar, home section, dynamically generated PDF sections, AI stylist section, contact section, and footer with Caffeine attribution.",
+  "frontend/src/lib/anchors.ts": "Utility for generating deterministic, URL-safe anchor IDs from heading text with collision handling.",
+  "frontend/src/lib/scroll.ts": "Smooth scrolling utilities with reduced-motion support for navigating to anchor IDs, with separate functions for direct scrolling and anchor link click handling.",
+  "frontend/src/lib/pdf/parsePdfToSections.ts": "Client-side PDF parser that dynamically loads PDF.js from CDN and extracts text content to structure it into sections with headings and content blocks, with fallback sections if parsing fails.",
+  "frontend/src/components/navigation/Navbar.tsx": "Responsive navigation bar with desktop and mobile views, smooth scrolling to sections including the new AI Stylist anchor, and scroll-based styling changes.",
+  "frontend/src/components/sections/HomeSection.tsx": "Hero section with gradient heading, introductory text, and CTA button that scrolls to the first content section using the scrollToAnchor function directly.",
+  "frontend/src/components/sections/PdfSections.tsx": "Renders dynamically generated sections from parsed PDF content with alternating background variants, using React.createElement for dynamic heading tags.",
+  "frontend/src/components/sections/ContactSection.tsx": "Contact form with validation, backend submission via React Query, and success/error state handling.",
+  "frontend/src/components/layout/SectionShell.tsx": "Reusable section wrapper component that provides consistent spacing, max-width, and optional background variants.",
+  "frontend/src/hooks/useSubmitContactForm.ts": "React Query mutation hook for submitting contact form data to the backend with toast notifications.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching data from the backend, including admin-only contact submissions query.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS classes using clsx and tailwind-merge.",
+  "frontend/src/index.css": "Global styles with OKLCH-based color system for light and dark modes, featuring a purple-blue theme with accessible contrast.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended theme including Inter font family, custom colors, border radius, shadows, and animations.",
+  "frontend/package.json": "Package configuration without pdfjs-dist dependency since it will be loaded dynamically via CDN.",
+  "frontend/src/lib/aiStylist.ts": "Client-side helper for image validation (type, size, dimensions) and generating deterministic fashion recommendations grouped by colors, casual wear, formal wear, accessories, and grooming tips.",
+  "frontend/src/components/sections/AiStylistSection.tsx": "AI Fashion Stylist section with JPG/PNG upload, image preview, replace/remove controls, and client-side recommendation generation displaying results in categorized cards with the specified fallback message when no valid image is provided."
+}

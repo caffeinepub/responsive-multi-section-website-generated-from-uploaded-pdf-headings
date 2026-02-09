@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Expand the PDF-generated responsive website to also include an AI fashion stylist feature that lets users upload a photo and receive outfit/color/accessory/grooming recommendations.",
+  "architectural_notes": [
+    "Plan for user photo upload handling/storage and an AI analysis/recommendation flow for fashion styling suggestions."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-extract-the-uploaded-pdf-s-headings-and-content-and-convert-them-into-a-single-page-responsive-website-structure-where-each-top-level-heading-becomes-a-distinct-on-page-section-with-stable-anchor-ids-and-the-heading-s-associated-body-content-is-rendered-within-that-section",
+      "title": "Extract the uploaded PDF’s headings and content and convert them into a single-page responsive website structure where each top-level heading becomes a distinct on-page section (with stable anchor IDs) and the heading’s associated body content is rendered within that section.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-clean-responsive-navbar-that-lists-all-generated-sections-plus-home-and-contact-supports-smooth-scrolling-to-section-anchors-and-collapses-into-a-mobile-menu-on-small-screens",
+      "title": "Implement a clean, responsive navbar that lists all generated sections plus Home and Contact, supports smooth scrolling to section anchors, and collapses into a mobile menu on small screens.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-home-section-at-the-top-of-the-page-that-introduces-the-website-derived-from-the-pdf-includes-a-primary-call-to-action-that-scrolls-to-the-first-content-section-and-presents-a-modern-hero-layout-that-adapts-across-breakpoints",
+      "title": "Create a Home section at the top of the page that introduces the website derived from the PDF, includes a primary call-to-action that scrolls to the first content section, and presents a modern hero layout that adapts across breakpoints.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-section-at-the-bottom-of-the-page-with-a-simple-contact-form-name-email-message-and-persist-submissions-in-the-backend-canister-show-inline-validation-and-a-success-state-after-submission",
+      "title": "Add a Contact section at the bottom of the page with a simple contact form (name, email, message) and persist submissions in the backend canister; show inline validation and a success state after submission.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-simple-modern-ui-consistently-across-the-site-typography-scale-spacing-system-section-layout-and-consistent-button-input-styles-using-tailwind-and-existing-ui-components-without-editing-immutable-ui-component-source-files",
+      "title": "Apply a simple modern UI consistently across the site (typography scale, spacing system, section layout, and consistent button/input styles) using Tailwind and existing UI components without editing immutable UI component source files.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-choose-and-implement-a-cohesive-visual-theme-for-the-website-colors-typography-and-section-styling-appropriate-for-a-document-based-informational-site-and-apply-it-consistently-across-all-sections-avoid-default-looking-styles",
+      "title": "Choose and implement a cohesive visual theme for the website (colors, typography, and section styling) appropriate for a document-based informational site, and apply it consistently across all sections (avoid default-looking styles).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-on-page-section-with-stable-anchor-id-stylist-that-lets-any-visitor-upload-a-person-photo-jpg-png-preview-it-replace-remove-it-and-request-fashion-recommendations-outfit-colors-casual-wear-formal-wear-accessories-grooming-tips",
+      "title": "Add a new on-page section with stable anchor id \"stylist\" that lets any visitor upload a person photo (JPG/PNG), preview it, replace/remove it, and request fashion recommendations (outfit colors, casual wear, formal wear, accessories, grooming tips).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-when-no-image-is-provided-or-the-selected-image-is-deemed-too-small-unclear-by-basic-client-side-checks-show-the-following-english-fallback-prompt-verbatim-in-the-ai-stylist-section-i-didn-t-receive-any-photo-to-analyze-please-upload-a-clear-image-of-the-person-so-i-can-suggest-the-best-outfit-colors-clothing-styles-accessories-and-grooming-tips-if-the-previous-upload-didn-t-go-through-try-sending-it-again",
+      "title": "When no image is provided (or the selected image is deemed too small/unclear by basic client-side checks), show the following English fallback prompt verbatim in the AI stylist section: \"I didn’t receive any photo to analyze. Please upload a clear image of the person so I can suggest the best outfit colors, clothing styles, accessories, and grooming tips.\n\nIf the previous upload didn’t go through, try sending it again.\"",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-existing-navbar-to-include-a-new-navigation-item-labeled-ai-stylist-that-smooth-scrolls-to-the-stylist-section-and-works-in-both-desktop-and-mobile-menus",
+      "title": "Update the existing navbar to include a new navigation item labeled \"AI Stylist\" that smooth-scrolls to the \"stylist\" section and works in both desktop and mobile menus.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-ai-stylist-feature-is-available-to-any-visitor-no-login-required-and-does-not-require-backend-persistence",
+      "title": "Ensure the AI stylist feature is available to any visitor (no login required) and does not require backend persistence.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a complete responsive website from the uploaded PDF, converting headings into website sections",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement a clean modern UI with navbar, home page, content sections, and a contact section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add an AI fashion stylist feature: allow users to upload a photo and receive dressing sense recommendations (colors, casual/formal outfits, accessories, grooming), with a fallback prompt when the image is unclear/missing",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Responsive multi-section website generated from uploaded PDF headings",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

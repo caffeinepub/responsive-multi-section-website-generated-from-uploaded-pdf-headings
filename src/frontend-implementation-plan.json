@@ -1,0 +1,93 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "AI Fashion Stylist upload + client-side recommendations section",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Add an in-page AI stylist section (id=\"stylist\") that supports JPG/PNG upload with preview, replace/remove, and client-side fashion recommendations grouped by category.",
+      "acceptanceCriteria": [
+        "The page includes a new section rendered within the existing single-page layout with id=\"stylist\" and scroll offset behavior consistent with other sections (e.g., via SectionShell).",
+        "The section provides an image file input that accepts JPG/PNG and shows an on-page preview once selected.",
+        "The user can remove the selected image and upload a different one without refreshing the page.",
+        "The section includes a clear call-to-action button (e.g., \"Get recommendations\") that becomes enabled only when an image is selected.",
+        "On successful generation, the UI displays recommendations grouped into: colors, casual wear, formal wear, accessories, and grooming tips, using readable typography consistent with the site theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/AiStylistSection.tsx",
+          "operation": "create",
+          "description": "Create the AI Stylist section UI using the existing single-page section pattern (use SectionShell to ensure consistent scroll offset via scroll-mt). Implement: JPG/PNG file picker, on-page preview (via object URL), replace/remove controls, and a client-only “Get recommendations” CTA that generates and renders recommendations grouped into colors, casual wear, formal wear, accessories, and grooming tips. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/aiStylist.ts",
+          "operation": "create",
+          "description": "Add client-side helper logic to (1) validate selected images (type + basic dimension clarity checks) and (2) generate deterministic, non-ML styling recommendations locally (no third-party AI/vision services), returning data grouped by the required categories."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new AiStylistSection into the existing single-page layout so it renders as a dedicated on-page section with a stable anchor id \"stylist\" (place it in the main flow, e.g., after PdfSections and before ContactSection)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Show the specified verbatim fallback prompt when no image is provided or basic client-side clarity checks fail, and suppress recommendations until a valid image is uploaded.",
+      "acceptanceCriteria": [
+        "If the user clicks the recommendations CTA with no image selected, the fallback prompt is displayed verbatim.",
+        "If the user selects an image that fails basic clarity checks (e.g., very low pixel dimensions), the fallback prompt is displayed verbatim and recommendations are not generated.",
+        "Once the user uploads a valid image, the fallback prompt is no longer shown and recommendations can be generated."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/AiStylistSection.tsx",
+          "operation": "modify",
+          "description": "Implement the fallback prompt display exactly as provided (verbatim, English) when CTA is pressed without an image and when the selected image fails basic clarity checks; ensure recommendations are not generated/rendered in these cases and that the fallback disappears once a valid image is present. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/aiStylist.ts",
+          "operation": "modify",
+          "description": "Add/adjust image validation helpers to support basic clarity checks (e.g., minimum pixel dimensions) that drive the fallback-prompt behavior in the UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add an \"AI Stylist\" navbar item that smooth-scrolls to the stylist section in both desktop and mobile menus and updates the URL hash.",
+      "acceptanceCriteria": [
+        "Navbar displays an \"AI Stylist\" item in the desktop navigation.",
+        "Mobile menu also includes \"AI Stylist\" and tapping it closes the mobile menu and scrolls to the stylist section.",
+        "The smooth-scroll behavior matches existing anchor navigation behavior and updates the URL hash accordingly."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/navigation/Navbar.tsx",
+          "operation": "modify",
+          "description": "Update the nav items to include a new entry labeled \"AI Stylist\" pointing to anchor \"stylist\"; ensure it uses the existing smooth-scroll handler and that mobile behavior still closes the menu on selection. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Ensure the AI stylist feature is usable for any visitor without login and runs fully on the client without backend persistence, without impacting the existing contact form flow.",
+      "acceptanceCriteria": [
+        "The AI stylist section is visible and usable when not authenticated.",
+        "No new backend methods are required for the feature to function; the core upload + recommendations flow runs on the client.",
+        "Existing contact form backend functionality remains unchanged and continues to work."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/AiStylistSection.tsx",
+          "operation": "modify",
+          "description": "Ensure the AI stylist implementation is fully client-side (local state only) and does not require authentication/Internet Identity or any backend calls; keep all user-facing text in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Confirm the new section is rendered unconditionally for all visitors (no auth guards) and that existing ContactSection wiring remains unchanged."
+        }
+      ]
+    }
+  ]
+}

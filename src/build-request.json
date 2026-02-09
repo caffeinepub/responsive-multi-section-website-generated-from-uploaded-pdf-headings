@@ -1,0 +1,96 @@
+{
+  "kind": "build_request",
+  "title": "Add AI Fashion Stylist photo upload and styling recommendations section",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Add a new on-page section with stable anchor id \"stylist\" that lets any visitor upload a person photo (JPG/PNG), preview it, replace/remove it, and request fashion recommendations (outfit colors, casual wear, formal wear, accessories, grooming tips).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "you added this option in this website and any person ask to uplode any picture and akd dreasing sense add such feature in this website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page includes a new section rendered within the existing single-page layout with id=\"stylist\" and scroll offset behavior consistent with other sections (e.g., via SectionShell).",
+        "The section provides an image file input that accepts JPG/PNG and shows an on-page preview once selected.",
+        "The user can remove the selected image and upload a different one without refreshing the page.",
+        "The section includes a clear call-to-action button (e.g., \"Get recommendations\") that becomes enabled only when an image is selected.",
+        "On successful generation, the UI displays recommendations grouped into: colors, casual wear, formal wear, accessories, and grooming tips, using readable typography consistent with the site theme."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "When no image is provided (or the selected image is deemed too small/unclear by basic client-side checks), show the following English fallback prompt verbatim in the AI stylist section: \"I didn’t receive any photo to analyze. Please upload a clear image of the person so I can suggest the best outfit colors, clothing styles, accessories, and grooming tips.\n\nIf the previous upload didn’t go through, try sending it again.\"",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "I didn’t receive any photo to analyze. Please upload a clear image of the person so I can suggest the best outfit colors, clothing styles, accessories, and grooming tips.\n\nIf the previous upload didn’t go through, try sending it again."
+        ]
+      },
+      "acceptanceCriteria": [
+        "If the user clicks the recommendations CTA with no image selected, the fallback prompt is displayed verbatim.",
+        "If the user selects an image that fails basic clarity checks (e.g., very low pixel dimensions), the fallback prompt is displayed verbatim and recommendations are not generated.",
+        "Once the user uploads a valid image, the fallback prompt is no longer shown and recommendations can be generated."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Update the existing navbar to include a new navigation item labeled \"AI Stylist\" that smooth-scrolls to the \"stylist\" section and works in both desktop and mobile menus.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "add such feature in this website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navbar displays an \"AI Stylist\" item in the desktop navigation.",
+        "Mobile menu also includes \"AI Stylist\" and tapping it closes the mobile menu and scrolls to the stylist section.",
+        "The smooth-scroll behavior matches existing anchor navigation behavior and updates the URL hash accordingly."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Ensure the AI stylist feature is available to any visitor (no login required) and does not require backend persistence.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "any person ask to uplode any picture"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The AI stylist section is visible and usable when not authenticated.",
+        "No new backend methods are required for the feature to function; the core upload + recommendations flow runs on the client.",
+        "Existing contact form backend functionality remains unchanged and continues to work."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files in frontend immutablePaths (compose existing UI components instead).",
+    "Keep all backend logic within the single Motoko actor (backend/main.mo) if any backend changes are later required.",
+    "Use English for all user-facing text in the new feature."
+  ],
+  "nonGoals": [
+    "Do not integrate third-party AI/vision/LLM services for photo analysis.",
+    "Do not implement biometric identification, face recognition, or sensitive attribute inference from images.",
+    "Do not add third-party authentication (only Internet Identity exists, but this feature must work without login)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

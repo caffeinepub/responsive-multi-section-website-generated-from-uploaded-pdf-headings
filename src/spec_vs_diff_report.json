@@ -1,0 +1,36 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T17:10:20.554Z",
+  "summary": "The diff adds a new AiStylistSection rendered via SectionShell with id=\"stylist\", adds a new \"AI Stylist\" navbar item in both desktop and mobile menus, and implements client-side image validation plus deterministic recommendation generation. However, REQ-8’s exact fallback prompt behavior and verbatim text are not fully implemented, and JPG/PNG-only acceptance is not clearly enforced in the shown validation logic.",
+  "missing_requirements": [
+    {
+      "id": "REQ-8",
+      "requirement": "Show the fallback prompt verbatim when no image is provided OR when the selected image is too small/unclear by basic client-side checks, and do not generate recommendations in those cases.",
+      "reason": "When an image fails client-side validation (e.g., low dimensions), the code sets an error message from validateImage() instead of displaying the required fallback prompt verbatim. Also, the fallback message string does not match the required text verbatim (uses straight apostrophes instead of the curly apostrophes in the requirement).",
+      "evidence": [
+        "frontend/src/components/sections/AiStylistSection.tsx",
+        "frontend/src/lib/aiStylist.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Image file input accepts JPG/PNG.",
+      "reason": "The visible validation logic only checks file.type.startsWith('image/'), which would allow formats beyond JPG/PNG (e.g., GIF/WebP). The input element's accept attribute is not visible due to truncation, so JPG/PNG-only acceptance is not confirmed.",
+      "evidence": [
+        "frontend/src/lib/aiStylist.ts",
+        "frontend/src/components/sections/AiStylistSection.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.68,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/navigation/Navbar.tsx",
+    "frontend/src/components/sections/AiStylistSection.tsx",
+    "frontend/src/lib/aiStylist.ts",
+    "project_state.json"
+  ]
+}
